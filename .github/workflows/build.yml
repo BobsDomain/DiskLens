@@ -44,8 +44,8 @@ jobs:
       - name: View-model tests
         run: dotnet run --project tests/DiskLens.VmCheck -c Release -- "${{ github.workspace }}\src"
 
-      - name: MFT reader vs enumeration on a real NTFS volume (runner is elevated)
-        run: dotnet run --project tests/DiskLens.SelfTest -c Release -- --compare-methods "${{ github.workspace }}"
+      - name: MFT reader vs enumeration on C: (NTFS; runner is elevated)
+        run: dotnet run --project tests/DiskLens.SelfTest -c Release -- --compare-methods "C:\Program Files\dotnet"
 
       - name: Publish DiskLens.exe (WPF, single file, self-contained)
         run: >
