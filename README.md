@@ -9,7 +9,7 @@ Open the **Actions** tab, pick the latest green **Build DiskLens** run, and down
 It contains `DiskLens.exe` (the GUI) and `DiskLensCli.exe` (the command line).
 Both are self-contained, so no .NET install is needed.
 
-Push a tag like `v1.0.0` and the two exes are also attached to a GitHub Release.
+Releases: see the **Releases** page. Pushing a tag like `v0.2.0` builds, tests and publishes a new release with both exes attached; the tag sets the version number.
 
 ## Features
 

@@ -22,6 +22,15 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Work out version (tag vX.Y.Z -> X.Y.Z, otherwise version from csproj + build number)
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like 'refs/tags/v*') { $v = $env:GITHUB_REF_NAME.TrimStart('v') }
+          else { $v = ([xml](Get-Content src/DiskLens.Core/DiskLens.Core.csproj)).Project.PropertyGroup.Version | Select-Object -First 1; $v = "$v-ci.$env:GITHUB_RUN_NUMBER" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Version: $v"
+
       - name: Engine self-tests (enumeration, analysis, duplicates, snapshots, exports)
         run: dotnet run --project tests/DiskLens.SelfTest -c Release -- "${{ runner.temp }}\selftest"
 
@@ -34,12 +43,12 @@ jobs:
       - name: Publish DiskLens.exe (WPF, single file, self-contained)
         run: >
           dotnet publish src/DiskLens.App/DiskLens.App.csproj -c Release -r win-x64
-          --self-contained true -p:PublishSingleFile=true -o publish
+          --self-contained true -p:PublishSingleFile=true -p:Version=${{ steps.ver.outputs.version }} -o publish
 
       - name: Publish DiskLensCli.exe (command line, single file, self-contained)
         run: >
           dotnet publish src/DiskLens.Cli/DiskLens.Cli.csproj -c Release -r win-x64
-          --self-contained true -p:PublishSingleFile=true -o publish
+          --self-contained true -p:PublishSingleFile=true -p:Version=${{ steps.ver.outputs.version }} -o publish
 
       - name: UI smoke test (loads the window, scans, renders every tab and chart)
         shell: pwsh
@@ -65,10 +74,19 @@ jobs:
             publish/DiskLens.exe
             publish/DiskLensCli.exe
 
-      - name: Attach to GitHub Release (tags v*)
+      - name: Publish GitHub Release (tags v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: DiskLens ${{ steps.ver.outputs.version }}
+          generate_release_notes: true
+          prerelease: ${{ startsWith(steps.ver.outputs.version, '0.') }}
+          body: |
+            **Downloads**
+            - `DiskLens.exe` – the app (double-click; use *Run as admin* in the toolbar for the fast MFT scan)
+            - `DiskLensCli.exe` – command line for scheduled reports (`DiskLensCli /?`)
+
+            Both are self-contained single files – no .NET install needed. Not code-signed yet, so SmartScreen may ask: *More info → Run anyway*.
           files: |
             publish/DiskLens.exe
             publish/DiskLensCli.exe

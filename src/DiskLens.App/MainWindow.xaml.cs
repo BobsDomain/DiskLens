@@ -19,6 +19,8 @@ public partial class MainWindow : Window
         DataContext = ViewModel;
         Chart.NodeActivated += (_, node) => ViewModel.NavigateTo(node.IsDirectory ? node : node.Parent!);
         Chart.NodeClicked += (_, node) => ViewModel.NavigateTo(node);
+        var v = typeof(MainWindow).Assembly.GetName().Version;
+        if (v != null) Title += $"  {v.Major}.{v.Minor}.{v.Build}";
         if (ViewModel.IsElevated) Title += "  (Administrator)";
     }
 
