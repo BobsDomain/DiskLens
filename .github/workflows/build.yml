@@ -1,0 +1,74 @@
+name: Build DiskLens
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to attach the exe to a GitHub Release on version tags
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Engine self-tests (enumeration, analysis, duplicates, snapshots, exports)
+        run: dotnet run --project tests/DiskLens.SelfTest -c Release -- "${{ runner.temp }}\selftest"
+
+      - name: View-model tests
+        run: dotnet run --project tests/DiskLens.VmCheck -c Release -- "${{ github.workspace }}\src"
+
+      - name: MFT reader vs enumeration on a real NTFS volume (runner is elevated)
+        run: dotnet run --project tests/DiskLens.SelfTest -c Release -- --compare-methods "${{ github.workspace }}"
+
+      - name: Publish DiskLens.exe (WPF, single file, self-contained)
+        run: >
+          dotnet publish src/DiskLens.App/DiskLens.App.csproj -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true -o publish
+
+      - name: Publish DiskLensCli.exe (command line, single file, self-contained)
+        run: >
+          dotnet publish src/DiskLens.Cli/DiskLens.Cli.csproj -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true -o publish
+
+      - name: UI smoke test (loads the window, scans, renders every tab and chart)
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP 'ui-selftest.log'
+          $p = Start-Process -FilePath publish\DiskLens.exe -ArgumentList '--ui-selftest', "`"$env:GITHUB_WORKSPACE\src`"", "`"$log`"" -PassThru
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); Get-Content $log; throw 'UI self-test timed out' }
+          Get-Content $log
+          if ($p.ExitCode -ne 0) { throw "UI self-test failed with exit code $($p.ExitCode)" }
+
+      - name: CLI smoke test
+        shell: pwsh
+        run: |
+          publish\DiskLensCli.exe "$env:GITHUB_WORKSPACE" /excel "$env:RUNNER_TEMP\r.xlsx" /html "$env:RUNNER_TEMP\r.html" /save "$env:RUNNER_TEMP\r.dlscan" /owners
+          if ($LASTEXITCODE -ne 0) { throw "CLI failed: $LASTEXITCODE" }
+          publish\DiskLensCli.exe C:\ /method mft /depth 1 /quiet /compare "$env:RUNNER_TEMP\r.dlscan"
+          Get-ChildItem publish
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DiskLens-win-x64
+          path: |
+            publish/DiskLens.exe
+            publish/DiskLensCli.exe
+
+      - name: Attach to GitHub Release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            publish/DiskLens.exe
+            publish/DiskLensCli.exe

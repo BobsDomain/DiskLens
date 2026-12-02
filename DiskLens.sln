@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{0BDF1FFB-97D8-4E8D-8B1B-1D5590368E40}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiskLens.Core", "src\DiskLens.Core\DiskLens.Core.csproj", "{525A8CB3-1904-4B68-AE0B-4872EC79F61D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiskLens.Cli", "src\DiskLens.Cli\DiskLens.Cli.csproj", "{4C8962C0-DFC4-4A83-B6FE-733BCD5FF0A4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{8FD82C76-2D00-46A3-8020-1C4D1B69F3A9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiskLens.SelfTest", "tests\DiskLens.SelfTest\DiskLens.SelfTest.csproj", "{86701A0E-C678-4AAF-88D9-6662466FBE86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiskLens.VmCheck", "tests\DiskLens.VmCheck\DiskLens.VmCheck.csproj", "{CE4B8121-AEE0-465F-8FDC-047FB08FA34E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiskLens.App", "src\DiskLens.App\DiskLens.App.csproj", "{CF515461-EE56-499C-B9B7-3C247571A3C1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{525A8CB3-1904-4B68-AE0B-4872EC79F61D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{525A8CB3-1904-4B68-AE0B-4872EC79F61D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{525A8CB3-1904-4B68-AE0B-4872EC79F61D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{525A8CB3-1904-4B68-AE0B-4872EC79F61D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF515461-EE56-499C-B9B7-3C247571A3C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF515461-EE56-499C-B9B7-3C247571A3C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF515461-EE56-499C-B9B7-3C247571A3C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF515461-EE56-499C-B9B7-3C247571A3C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C8962C0-DFC4-4A83-B6FE-733BCD5FF0A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C8962C0-DFC4-4A83-B6FE-733BCD5FF0A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C8962C0-DFC4-4A83-B6FE-733BCD5FF0A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C8962C0-DFC4-4A83-B6FE-733BCD5FF0A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86701A0E-C678-4AAF-88D9-6662466FBE86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86701A0E-C678-4AAF-88D9-6662466FBE86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86701A0E-C678-4AAF-88D9-6662466FBE86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86701A0E-C678-4AAF-88D9-6662466FBE86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE4B8121-AEE0-465F-8FDC-047FB08FA34E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE4B8121-AEE0-465F-8FDC-047FB08FA34E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE4B8121-AEE0-465F-8FDC-047FB08FA34E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE4B8121-AEE0-465F-8FDC-047FB08FA34E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{525A8CB3-1904-4B68-AE0B-4872EC79F61D} = {0BDF1FFB-97D8-4E8D-8B1B-1D5590368E40}
+		{CF515461-EE56-499C-B9B7-3C247571A3C1} = {0BDF1FFB-97D8-4E8D-8B1B-1D5590368E40}
+		{4C8962C0-DFC4-4A83-B6FE-733BCD5FF0A4} = {0BDF1FFB-97D8-4E8D-8B1B-1D5590368E40}
+		{86701A0E-C678-4AAF-88D9-6662466FBE86} = {8FD82C76-2D00-46A3-8020-1C4D1B69F3A9}
+		{CE4B8121-AEE0-465F-8FDC-047FB08FA34E} = {8FD82C76-2D00-46A3-8020-1C4D1B69F3A9}
+	EndGlobalSection
+EndGlobal

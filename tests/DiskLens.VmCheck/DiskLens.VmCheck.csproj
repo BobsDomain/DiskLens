@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles and smoke-tests the WPF app's view models without WPF (they are UI-framework free). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\DiskLens.App\ViewModels\*.cs" Link="ViewModels\%(Filename)%(Extension)" />
+    <ProjectReference Include="..\..\src\DiskLens.Core\DiskLens.Core.csproj" />
+  </ItemGroup>
+</Project>
