@@ -119,8 +119,8 @@ public partial class MainWindow : Window
     private static ContextMenu? FindLogicalMenu(MenuItem mi)
     {
         DependencyObject? d = mi;
-        while (d != null && d is not ContextMenu) d = LogicalTreeHelper.GetParent(d) ?? (d is Visual ? VisualTreeHelper.GetParent(d) : null);
-        return d as ContextMenu;
+        while (d != null && d is not System.Windows.Controls.ContextMenu) d = LogicalTreeHelper.GetParent(d) ?? (d is Visual ? VisualTreeHelper.GetParent(d) : null);
+        return d as System.Windows.Controls.ContextMenu;
     }
 
     private void Menu_Open(object sender, RoutedEventArgs e) => ViewModel.OpenItemCommand.Execute(MenuTarget(sender));
