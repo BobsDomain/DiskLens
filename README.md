@@ -9,7 +9,7 @@ Open the **Actions** tab, pick the latest green **Build DiskLens** run, and down
 It contains `DiskLens.exe` (the GUI) and `DiskLensCli.exe` (the command line).
 Both are self-contained, so no .NET install is needed.
 
-Releases: see the **Releases** page. Pushing a tag like `v0.2.0` builds, tests and publishes a new release with both exes attached; the tag sets the version number.
+Releases: see the **Releases** page. To publish a new one: **Actions → Build DiskLens → Run workflow**, enter a version such as `0.2.0`. It builds, tests, tags `v0.2.0` and publishes the release with both exes (pushing a `v0.2.0` tag does the same).
 
 ## Features
 
