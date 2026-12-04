@@ -63,6 +63,9 @@ public sealed class EnumDisplayConverter : IValueConverter
         return s switch
         {
             "Auto" => "Auto",
+            "System" => "Follow Windows",
+            "Light" => "Light",
+            "Dark" => "Dark",
             "Mft" => "MFT (fastest, admin)",
             "Enumeration" => "Enumeration",
             "LastWrite" => "Last modified",

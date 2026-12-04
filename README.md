@@ -1,7 +1,7 @@
 # DiskLens
 
 A fast disk space analyzer for Windows, built as a clean-room alternative to TreeSize Pro.
-It is a C# / .NET 8 WPF app that ships as a single `.exe`, plus a command-line version for scheduled reports.
+It is a C# / .NET 10 WPF app that ships as a single `.exe`, plus a command-line version for scheduled reports.
 
 ## Download
 
@@ -29,6 +29,8 @@ Releases: see the **Releases** page. To publish a new one: **Actions → Build D
 | **Export** | Excel (multi-sheet `.xlsx`), HTML report (treemap, charts, top lists) and CSV. Each export covers the selected folder, with a chosen depth and optional file rows. |
 | **Actions** | Open, Show in Explorer, Properties, Copy path, Scan this folder, and Delete to Recycle Bin. Totals update straight away after a delete. |
 
+**Light / dark mode**: View → Theme lets you follow Windows, or force Light or Dark. It uses WPF's Fluent theme and remembers your choice. HTML reports follow the reader's system setting.
+
 Hard links are shown at every location but counted once. Sparse, compressed and cloud-placeholder files report their real on-disk size.
 
 ## Command line
@@ -44,7 +46,7 @@ You can also launch the GUI with a path to start scanning straight away: `DiskLe
 
 ## Build locally
 
-You need the .NET 8 SDK. Run `build.cmd`, and the exes land in `.\publish`.
+You need the .NET 10 SDK (plus 8 for the tests). Run `build.cmd`, and the exes land in `.\publish`.
 To work in the code, open `DiskLens.sln` in Visual Studio 2022.
 
 ## Layout

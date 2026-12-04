@@ -107,6 +107,14 @@ public sealed class WpfUiServices : IUiServices
         }
     }
 
+    public AppTheme SavedTheme => ThemeManager.Current;
+
+    public void ApplyTheme(AppTheme theme)
+    {
+        ThemeManager.Apply(theme);
+        ThemeManager.Save(theme);
+    }
+
     public void Post(Action action) => _owner.Dispatcher.BeginInvoke(action);
 
     public IDisposable StartTimer(TimeSpan interval, Action tick)

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using DiskLens.App.Services;
 using DiskLens.App.ViewModels;
 using DiskLens.Core.Analysis;
 using DiskLens.Core.Model;
@@ -64,7 +65,26 @@ public sealed class ChartControl : FrameworkElement
         Focusable = true;
         SnapsToDevicePixels = true;
         SizeChanged += (_, _) => Invalidate();
+        Loaded += (_, _) => ThemeManager.Changed += OnThemeChanged;
+        Unloaded += (_, _) => ThemeManager.Changed -= OnThemeChanged;
     }
+
+    private void OnThemeChanged(object? sender, EventArgs e) => Invalidate();
+
+    // theme-dependent colours
+    private static bool Dark => ThemeManager.IsDark;
+    private static readonly Brush DarkSurface = Frozen(new SolidColorBrush(Color.FromRgb(0x1B, 0x1D, 0x21)));
+    private static readonly Brush DarkText = Frozen(new SolidColorBrush(Color.FromRgb(0xE6, 0xE8, 0xEB)));
+    private static readonly Brush DarkMuted = Frozen(new SolidColorBrush(Color.FromRgb(0x9A, 0xA4, 0xB2)));
+    private static readonly Brush DarkEmpty = Frozen(new SolidColorBrush(Color.FromRgb(0x4A, 0x50, 0x58)));
+    private static readonly Brush RootLight = Frozen(new SolidColorBrush(Color.FromRgb(0x44, 0x4C, 0x56)));
+    private static readonly Brush RootDark = Frozen(new SolidColorBrush(Color.FromRgb(0x2C, 0x31, 0x38)));
+    private static readonly Pen OutlineDark = Frozen(new Pen(new SolidColorBrush(Color.FromArgb(140, 20, 22, 26)), 1));
+    private static Brush SurfaceBrush => Dark ? DarkSurface : Brushes.White;
+    private static Brush TextBrush => Dark ? DarkText : Brushes.Black;
+    private static Brush MutedBrush => Dark ? DarkMuted : Brushes.DimGray;
+    private static Brush OtherBrush => Dark ? DarkEmpty : Brushes.LightGray;
+    private static Pen CellOutline => Dark ? OutlineDark : Outline;
 
     private void Invalidate()
     {
@@ -76,7 +96,7 @@ public sealed class ChartControl : FrameworkElement
 
     protected override void OnRender(DrawingContext dc)
     {
-        dc.DrawRectangle(Brushes.White, null, new Rect(RenderSize));
+        dc.DrawRectangle(SurfaceBrush, null, new Rect(RenderSize));
         _hitRegions.Clear();
         var root = Root;
         if (root == null || RenderSize.Width < 20 || RenderSize.Height < 20)
@@ -101,7 +121,7 @@ public sealed class ChartControl : FrameworkElement
 
     private void DrawCentered(DrawingContext dc, string msg)
     {
-        var t = Text(msg, 14, Brushes.Gray);
+        var t = Text(msg, 14, MutedBrush);
         dc.DrawText(t, new Point((RenderSize.Width - t.Width) / 2, (RenderSize.Height - t.Height) / 2));
     }
 
@@ -141,14 +161,14 @@ public sealed class ChartControl : FrameworkElement
             var r = new Rect(it.Rect.X, it.Rect.Y, it.Rect.W, it.Rect.H);
             if (it.Depth == 0)
             {
-                dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(0x44, 0x4c, 0x56)), null, r);
+                dc.DrawRectangle(Dark ? RootDark : RootLight, null, r);
                 DrawLabel(dc, r, root.Name + "  –  " + SizeFormatter.Format(root.Size), Brushes.White, true);
                 continue;
             }
             var top = it.Node;
             while (top.Parent != null && top.Parent != root) top = top.Parent;
             int ci = topIndex.TryGetValue(top, out var idx) ? idx : 0;
-            dc.DrawRectangle(Cushion(ci, it.Depth, !it.Node.IsDirectory), Outline, r);
+            dc.DrawRectangle(Cushion(ci, it.Depth, !it.Node.IsDirectory), CellOutline, r);
             if (it.HasHeader)
                 DrawLabel(dc, r, it.Node.Name + "  " + SizeFormatter.Format(it.Node.Size), Brushes.White, true);
             else if (r.Width > 46 && r.Height > 26)
@@ -209,28 +229,28 @@ public sealed class ChartControl : FrameworkElement
         for (int i = 0; i < slices.Count; i++)
         {
             double sweep = slices[i].size / total * 2 * Math.PI;
-            var brush = slices[i].node == null ? Brushes.LightGray : Cushion(i % BaseBrushes.Length, 1, false);
+            var brush = slices[i].node == null ? OtherBrush : Cushion(i % BaseBrushes.Length, 1, false);
             Geometry geo;
             if (sweep >= 2 * Math.PI - 1e-6)
                 geo = new CombinedGeometry(GeometryCombineMode.Exclude, new EllipseGeometry(center, radius, radius), new EllipseGeometry(center, inner, inner));
             else
                 geo = Donut(center, radius, inner, angle, angle + sweep);
             geo.Freeze();
-            dc.DrawGeometry(brush, Outline, geo);
+            dc.DrawGeometry(brush, CellOutline, geo);
             if (slices[i].node != null) _hitRegions.Add((geo, slices[i].node!));
             if (ReferenceEquals(_hover, slices[i].node)) dc.DrawGeometry(null, HoverPen, geo);
             angle += sweep;
         }
-        var title = Text(SizeFormatter.Format(root.Size), 15, Brushes.Black, true);
+        var title = Text(SizeFormatter.Format(root.Size), 15, TextBrush, true);
         dc.DrawText(title, new Point(center.X - title.Width / 2, center.Y - title.Height / 2));
 
         // legend
         double x = center.X + radius + 30, y = Math.Max(10, center.Y - slices.Count * 11);
         for (int i = 0; i < slices.Count; i++)
         {
-            var brush = slices[i].node == null ? Brushes.LightGray : BaseBrushes[i % BaseBrushes.Length];
+            var brush = slices[i].node == null ? OtherBrush : BaseBrushes[i % BaseBrushes.Length];
             dc.DrawRectangle(brush, null, new Rect(x, y + 3, 12, 12));
-            var t = Text($"{slices[i].label}  –  {SizeFormatter.Format(slices[i].size)} ({slices[i].size * 100.0 / total:0.0}%)", 12, Brushes.Black);
+            var t = Text($"{slices[i].label}  –  {SizeFormatter.Format(slices[i].size)} ({slices[i].size * 100.0 / total:0.0}%)", 12, TextBrush);
             t.MaxTextWidth = Math.Max(10, RenderSize.Width - x - 24);
             t.MaxLineCount = 1;
             t.Trimming = TextTrimming.CharacterEllipsis;
@@ -267,15 +287,15 @@ public sealed class ChartControl : FrameworkElement
         double y = 10;
         for (int i = 0; i < slices.Count; i++)
         {
-            var name = Text(slices[i].label, 12, Brushes.Black);
+            var name = Text(slices[i].label, 12, TextBrush);
             name.MaxTextWidth = labelW - 10; name.MaxLineCount = 1; name.Trimming = TextTrimming.CharacterEllipsis;
             dc.DrawText(name, new Point(10, y + 3));
             double w = Math.Max(2, barMax * slices[i].size / biggest);
             var rect = new Rect(labelW, y, w, 20);
-            var brush = slices[i].node == null ? Brushes.LightGray : Cushion(i % BaseBrushes.Length, 1, slices[i].node is { IsDirectory: false });
+            var brush = slices[i].node == null ? OtherBrush : Cushion(i % BaseBrushes.Length, 1, slices[i].node is { IsDirectory: false });
             dc.DrawRectangle(brush, null, rect);
             if (ReferenceEquals(_hover, slices[i].node)) dc.DrawRectangle(null, HoverPen, rect);
-            var val = Text($"{SizeFormatter.Format(slices[i].size)}  ({slices[i].size * 100.0 / Math.Max(1, root.Size):0.0}%)", 12, Brushes.DimGray);
+            var val = Text($"{SizeFormatter.Format(slices[i].size)}  ({slices[i].size * 100.0 / Math.Max(1, root.Size):0.0}%)", 12, MutedBrush);
             dc.DrawText(val, new Point(labelW + w + 8, y + 3));
             if (slices[i].node != null) _hitRegions.Add((new RectangleGeometry(new Rect(0, y, RenderSize.Width, 22)), slices[i].node!));
             y += 26;

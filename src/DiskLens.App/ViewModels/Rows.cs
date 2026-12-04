@@ -8,6 +8,7 @@ namespace DiskLens.App.ViewModels;
 public enum DisplayMode { Size, Allocated, FileCount, Percent }
 public enum SortMode { Size, Allocated, FileCount, Name, LastModified }
 public enum ChartMode { Treemap, Pie, Bars }
+public enum AppTheme { System, Light, Dark }
 
 public static class Glyphs
 {

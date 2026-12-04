@@ -31,6 +31,8 @@ long before = vm.Result.Root.Size;
 ui.DeleteForReal = false;
 vm.DeleteItemCommand.Execute(victim);
 Check(vm.Result.Root.Size == before - victim.Size, "delete updates totals");
+Check(vm.Theme == AppTheme.Dark, "theme starts from saved setting");
+vm.Theme = AppTheme.Light; Check(ui.Applied == AppTheme.Light, "theme change applied");
 Console.WriteLine(fail == 0 ? "VM OK" : "VM FAILURES: " + fail);
 return fail;
 
@@ -55,5 +57,8 @@ sealed class FakeUi : IUiServices
     public void Post(Action action) { lock (_queue) _queue.Add(action); }
     public IDisposable StartTimer(TimeSpan interval, Action tick) => new D();
     public void Pump() { }
+    public AppTheme SavedTheme => AppTheme.Dark;
+    public AppTheme Applied = AppTheme.System;
+    public void ApplyTheme(AppTheme theme) => Applied = theme;
     sealed class D : IDisposable { public void Dispose() { } }
 }

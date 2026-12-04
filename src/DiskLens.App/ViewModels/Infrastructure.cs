@@ -61,4 +61,8 @@ public interface IUiServices
     bool IsElevated { get; }
     void Post(Action action);
     IDisposable StartTimer(TimeSpan interval, Action tick);
+    /// <summary>Theme the app started with (from saved settings).</summary>
+    AppTheme SavedTheme { get; }
+    /// <summary>Switch theme now and remember it.</summary>
+    void ApplyTheme(AppTheme theme);
 }

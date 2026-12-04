@@ -9,7 +9,8 @@
         Width="1400" Height="860" MinWidth="900" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         Icon="Assets/DiskLens.ico"
-        Background="White">
+        Background="{DynamicResource Surface}"
+        Foreground="{DynamicResource Text}">
 
     <Window.InputBindings>
         <KeyBinding Key="F5" Command="{Binding RefreshCommand}" />
@@ -35,7 +36,7 @@
 
         <DataTemplate x:Key="IconCell">
             <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="13" Margin="4,0,0,0"
-                       VerticalAlignment="Center" Foreground="#C9A227" />
+                       VerticalAlignment="Center" Foreground="{DynamicResource Folder}" />
         </DataTemplate>
     </Window.Resources>
 
@@ -48,7 +49,7 @@
         </Grid.RowDefinitions>
 
         <!-- ============================================================ toolbar -->
-        <Border Grid.Row="0" Background="{StaticResource Chrome}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="8,6">
+        <Border Grid.Row="0" Background="{DynamicResource Chrome}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="8,6">
             <WrapPanel Orientation="Horizontal">
 
                 <!-- Scan -->
@@ -62,8 +63,8 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" Margin="0,0,6,0" VerticalAlignment="Center" />
                                         <TextBlock Text="{Binding Display}" VerticalAlignment="Center" />
-                                        <Border Width="70" Height="8" Margin="10,0,0,0" Background="{StaticResource BarBack}" VerticalAlignment="Center">
-                                            <Border HorizontalAlignment="Left" Background="{StaticResource Accent}"
+                                        <Border Width="70" Height="8" Margin="10,0,0,0" Background="{DynamicResource BarBack}" VerticalAlignment="Center">
+                                            <Border HorizontalAlignment="Left" Background="{DynamicResource Accent}"
                                                     Width="{Binding UsedFraction, Converter={StaticResource FractionToWidth}, ConverterParameter=70}" />
                                         </Border>
                                     </StackPanel>
@@ -89,7 +90,7 @@
                     <TextBlock Text="Scan" Style="{StaticResource GroupLabel}" />
                 </StackPanel>
 
-                <Rectangle Width="1" Fill="{StaticResource Line}" Margin="2,2,8,2" />
+                <Rectangle Width="1" Fill="{DynamicResource Line}" Margin="2,2,8,2" />
 
                 <!-- File -->
                 <StackPanel Margin="0,0,10,0">
@@ -110,13 +111,13 @@
                     <TextBlock Text="Scan file" Style="{StaticResource GroupLabel}" />
                 </StackPanel>
 
-                <Rectangle Width="1" Fill="{StaticResource Line}" Margin="2,2,8,2" />
+                <Rectangle Width="1" Fill="{DynamicResource Line}" Margin="2,2,8,2" />
 
                 <!-- Export -->
                 <StackPanel Margin="0,0,10,0">
                     <StackPanel Orientation="Horizontal">
                         <Button Style="{StaticResource RibbonButton}" Command="{Binding ExportExcelCommand}" ToolTip="Export the selected folder to Excel">
-                            <StackPanel><TextBlock Text="&#xE9F9;" Style="{StaticResource IconText}" Foreground="#217346" /><TextBlock Text="Excel" /></StackPanel>
+                            <StackPanel><TextBlock Text="&#xE9F9;" Style="{StaticResource IconText}" Foreground="#2E9E62" /><TextBlock Text="Excel" /></StackPanel>
                         </Button>
                         <Button Style="{StaticResource RibbonButton}" Command="{Binding ExportHtmlCommand}" ToolTip="Export an HTML report">
                             <StackPanel><TextBlock Text="&#xE774;" Style="{StaticResource IconText}" /><TextBlock Text="HTML" /></StackPanel>
@@ -146,7 +147,7 @@
                     <TextBlock Text="Export" Style="{StaticResource GroupLabel}" />
                 </StackPanel>
 
-                <Rectangle Width="1" Fill="{StaticResource Line}" Margin="2,2,8,2" />
+                <Rectangle Width="1" Fill="{DynamicResource Line}" Margin="2,2,8,2" />
 
                 <!-- View -->
                 <StackPanel Margin="0,0,10,0">
@@ -158,6 +159,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
@@ -172,11 +174,15 @@
                             <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Converter={StaticResource EnumDisplay}}" /></DataTemplate></ComboBox.ItemTemplate>
                         </ComboBox>
                         <CheckBox Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Content="Files in tree" Margin="8,5,0,0" IsChecked="{Binding ShowFilesInTree}" />
+                        <TextBlock Grid.Row="2" Text="Theme" VerticalAlignment="Center" Margin="0,3,4,0" />
+                        <ComboBox Grid.Row="2" Grid.Column="1" Width="120" Margin="0,3,0,0" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" ToolTip="Follow Windows, or force light / dark">
+                            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Converter={StaticResource EnumDisplay}}" /></DataTemplate></ComboBox.ItemTemplate>
+                        </ComboBox>
                     </Grid>
                     <TextBlock Text="View" Style="{StaticResource GroupLabel}" />
                 </StackPanel>
 
-                <Rectangle Width="1" Fill="{StaticResource Line}" Margin="2,2,8,2" />
+                <Rectangle Width="1" Fill="{DynamicResource Line}" Margin="2,2,8,2" />
 
                 <!-- Expand -->
                 <StackPanel Margin="0,0,10,0">
@@ -194,7 +200,7 @@
                     <TextBlock Text="Expand" Style="{StaticResource GroupLabel}" />
                 </StackPanel>
 
-                <Rectangle Width="1" Fill="{StaticResource Line}" Margin="2,2,8,2" />
+                <Rectangle Width="1" Fill="{DynamicResource Line}" Margin="2,2,8,2" />
 
                 <!-- Options -->
                 <StackPanel>
@@ -224,7 +230,7 @@
                         Visibility="{Binding IsElevated, Converter={StaticResource BoolToVis}, ConverterParameter=invert}"
                         ToolTip="Restart with administrator rights – enables the fast MFT scan and reading protected folders">
                     <StackPanel>
-                        <TextBlock Text="&#xE7EF;" Style="{StaticResource IconText}" Foreground="#C47F00" />
+                        <TextBlock Text="&#xE7EF;" Style="{StaticResource IconText}" Foreground="{DynamicResource Warn}" />
                         <TextBlock Text="Run as admin" />
                     </StackPanel>
                 </Button>
@@ -232,19 +238,19 @@
         </Border>
 
         <!-- ============================================================ path + summary -->
-        <Border Grid.Row="1" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="10,5">
+        <Border Grid.Row="1" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="10,5">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                             Visibility="{Binding HasResult, Converter={StaticResource BoolToVis}}">
-                    <TextBlock Text="{Binding VolumeText}" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                    <Border Width="120" Height="10" Background="{StaticResource BarBack}" CornerRadius="5" VerticalAlignment="Center" ToolTip="Volume space used">
-                        <Border HorizontalAlignment="Left" Background="{StaticResource Accent}" CornerRadius="5"
+                    <TextBlock Text="{Binding VolumeText}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <Border Width="120" Height="10" Background="{DynamicResource BarBack}" CornerRadius="5" VerticalAlignment="Center" ToolTip="Volume space used">
+                        <Border HorizontalAlignment="Left" Background="{DynamicResource Accent}" CornerRadius="5"
                                 Width="{Binding VolumeUsedFraction, Converter={StaticResource FractionToWidth}, ConverterParameter=120}" />
                     </Border>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="{Binding SelectedPath}" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis" MaxWidth="700" />
-                    <TextBlock Text="{Binding SummaryText}" Foreground="{StaticResource Muted}" Margin="14,0,0,0" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding SummaryText}" Foreground="{DynamicResource Muted}" Margin="14,0,0,0" VerticalAlignment="Center" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -263,7 +269,7 @@
                       VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
                       PreviewMouseRightButtonDown="Tree_PreviewMouseRightButtonDown" KeyDown="Tree_KeyDown">
                 <TreeView.ItemContainerStyle>
-                    <Style TargetType="{x:Type TreeViewItem}">
+                    <Style TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource {x:Type TreeViewItem}}">
                         <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
                         <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
                         <Setter Property="ToolTip" Value="{Binding Tooltip}" />
@@ -274,22 +280,22 @@
                 <TreeView.ItemTemplate>
                     <HierarchicalDataTemplate DataType="{x:Type vm:NodeViewModel}" ItemsSource="{Binding Children}">
                         <StackPanel Orientation="Horizontal" Height="20">
-                            <Border Width="62" Height="11" Background="{StaticResource BarBack}" CornerRadius="2" VerticalAlignment="Center">
-                                <Border HorizontalAlignment="Left" Width="{Binding BarWidth}" Background="{StaticResource Accent}" CornerRadius="2" />
+                            <Border Width="62" Height="11" Background="{DynamicResource BarBack}" CornerRadius="2" VerticalAlignment="Center">
+                                <Border HorizontalAlignment="Left" Width="{Binding BarWidth}" Background="{DynamicResource Accent}" CornerRadius="2" />
                             </Border>
                             <TextBlock Text="{Binding ValueText}" Width="78" TextAlignment="Right" Margin="4,0,6,0" VerticalAlignment="Center"
                                        FontFamily="Segoe UI" FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="13" Margin="0,0,5,0" VerticalAlignment="Center" Foreground="#C9A227" />
+                            <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="13" Margin="0,0,5,0" VerticalAlignment="Center" Foreground="{DynamicResource Folder}" />
                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
-                            <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource Icons}" FontSize="11" Foreground="#C47F00" Margin="5,0,0,0" VerticalAlignment="Center"
+                            <TextBlock Text="&#xE7BA;" FontFamily="{StaticResource Icons}" FontSize="11" Foreground="{DynamicResource Warn}" Margin="5,0,0,0" VerticalAlignment="Center"
                                        Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}" ToolTip="Some content could not be read" />
                             <TextBlock Text="{Binding DeltaText}" Margin="8,0,0,0" VerticalAlignment="Center" FontSize="11.5">
                                 <TextBlock.Style>
                                     <Style TargetType="{x:Type TextBlock}">
-                                        <Setter Property="Foreground" Value="{StaticResource Shrink}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource Shrink}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding DeltaPositive}" Value="True">
-                                                <Setter Property="Foreground" Value="{StaticResource Grow}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource Grow}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -300,7 +306,7 @@
                 </TreeView.ItemTemplate>
             </TreeView>
 
-            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="{StaticResource Chrome}" />
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="{DynamicResource Chrome}" />
 
             <!-- right-hand views -->
             <TabControl Grid.Column="2" SelectedIndex="{Binding ActiveTabIndex}" BorderThickness="0,1,0,0" Padding="0">
@@ -308,7 +314,7 @@
                 <!-- Chart -->
                 <TabItem Header="Chart">
                     <DockPanel>
-                        <Border DockPanel.Dock="Top" Background="{StaticResource Chrome}" Padding="8,4">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource Chrome}" Padding="8,4">
                             <StackPanel Orientation="Horizontal">
                                 <RadioButton Content="Treemap" Margin="0,0,12,0" IsChecked="{Binding ChartMode, Converter={StaticResource EnumEquals}, ConverterParameter=Treemap}" />
                                 <RadioButton Content="Pie" Margin="0,0,12,0" IsChecked="{Binding ChartMode, Converter={StaticResource EnumEquals}, ConverterParameter=Pie}" />
@@ -316,10 +322,10 @@
                                 <TextBlock Text="Treemap depth" VerticalAlignment="Center" Margin="0,0,6,0" />
                                 <Slider Width="120" Minimum="1" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" Value="{Binding TreemapDepth}" VerticalAlignment="Center" />
                                 <TextBlock Text="{Binding TreemapDepth}" Margin="6,0,0,0" VerticalAlignment="Center" />
-                                <TextBlock Text="   Double-click to open a folder · Backspace to go up" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                                <TextBlock Text="   Double-click to open a folder · Backspace to go up" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Border>
-                        <Border DockPanel.Dock="Bottom" Background="{StaticResource Chrome}" Padding="8,3">
+                        <Border DockPanel.Dock="Bottom" Background="{DynamicResource Chrome}" Padding="8,3">
                             <TextBlock Text="{Binding HoverText, ElementName=Chart}" TextTrimming="CharacterEllipsis" />
                         </Border>
                         <controls:ChartControl x:Name="Chart" Root="{Binding ChartRoot}" Mode="{Binding ChartMode}" MaxDepth="{Binding TreemapDepth}" />
@@ -338,8 +344,8 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid Margin="4,3">
-                                            <Border Background="{StaticResource BarBack}" CornerRadius="2" />
-                                            <Border HorizontalAlignment="Left" Background="{StaticResource AccentLight}" CornerRadius="2"
+                                            <Border Background="{DynamicResource BarBack}" CornerRadius="2" />
+                                            <Border HorizontalAlignment="Left" Background="{DynamicResource AccentLight}" CornerRadius="2"
                                                     Width="{Binding Bar, Converter={StaticResource FractionToWidth}, ConverterParameter=110}" />
                                             <TextBlock Text="{Binding PercentText}" HorizontalAlignment="Right" Margin="0,0,3,0" FontSize="11" />
                                         </Grid>
@@ -379,11 +385,11 @@
                                                     <Rectangle Width="10" Height="10" Fill="{Binding Color, Converter={StaticResource HexToBrush}}" Margin="0,0,6,0" />
                                                     <TextBlock Text="{Binding Key}" />
                                                 </DockPanel>
-                                                <Border Height="8" Background="{StaticResource BarBack}" CornerRadius="4" Margin="0,3,0,0">
+                                                <Border Height="8" Background="{DynamicResource BarBack}" CornerRadius="4" Margin="0,3,0,0">
                                                     <Border HorizontalAlignment="Left" CornerRadius="4" Background="{Binding Color, Converter={StaticResource HexToBrush}}"
                                                             Width="{Binding Bar, Converter={StaticResource FractionToWidth}, ConverterParameter=290}" />
                                                 </Border>
-                                                <TextBlock Foreground="{StaticResource Muted}" FontSize="11">
+                                                <TextBlock Foreground="{DynamicResource Muted}" FontSize="11">
                                                     <Run Text="{Binding PercentSizeText, Mode=OneWay}" /><Run Text=" of size · " /><Run Text="{Binding FilesText, Mode=OneWay}" /><Run Text=" files" />
                                                 </TextBlock>
                                             </StackPanel>
@@ -392,7 +398,7 @@
                                 </ItemsControl>
                             </StackPanel>
                         </ScrollViewer>
-                        <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="{StaticResource Chrome}" />
+                        <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="{DynamicResource Chrome}" />
                         <DataGrid Grid.Column="2" ItemsSource="{Binding ExtensionItems}">
                             <DataGrid.Columns>
                                 <DataGridTemplateColumn Width="18" CanUserSort="False">
@@ -408,8 +414,8 @@
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Grid Margin="4,3">
-                                                <Border Background="{StaticResource BarBack}" CornerRadius="2" />
-                                                <Border HorizontalAlignment="Left" Background="{StaticResource AccentLight}" CornerRadius="2"
+                                                <Border Background="{DynamicResource BarBack}" CornerRadius="2" />
+                                                <Border HorizontalAlignment="Left" Background="{DynamicResource AccentLight}" CornerRadius="2"
                                                         Width="{Binding Bar, Converter={StaticResource FractionToWidth}, ConverterParameter=120}" />
                                                 <TextBlock Text="{Binding PercentSizeText}" HorizontalAlignment="Right" Margin="0,0,3,0" FontSize="11" />
                                             </Grid>
@@ -426,7 +432,7 @@
                 <!-- Age of files -->
                 <TabItem Header="Age of Files">
                     <DockPanel>
-                        <Border DockPanel.Dock="Top" Background="{StaticResource Chrome}" Padding="8,4">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource Chrome}" Padding="8,4">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Based on" VerticalAlignment="Center" Margin="0,0,6,0" />
                                 <ComboBox Width="140" ItemsSource="{Binding DateKinds}" SelectedItem="{Binding AgeDateKind}">
@@ -441,7 +447,7 @@
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Grid Margin="4,3">
-                                                <Border Background="{StaticResource BarBack}" CornerRadius="2" />
+                                                <Border Background="{DynamicResource BarBack}" CornerRadius="2" />
                                                 <Border HorizontalAlignment="Left" CornerRadius="2" Background="{Binding Color, Converter={StaticResource HexToBrush}}"
                                                         Width="{Binding Bar, Converter={StaticResource FractionToWidth}, ConverterParameter=250}" />
                                                 <TextBlock Text="{Binding PercentSizeText}" HorizontalAlignment="Right" Margin="0,0,3,0" FontSize="11" />
@@ -468,7 +474,7 @@
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Grid Margin="4,3">
-                                                <Border Background="{StaticResource BarBack}" CornerRadius="2" />
+                                                <Border Background="{DynamicResource BarBack}" CornerRadius="2" />
                                                 <Border HorizontalAlignment="Left" CornerRadius="2" Background="{Binding Color, Converter={StaticResource HexToBrush}}"
                                                         Width="{Binding Bar, Converter={StaticResource FractionToWidth}, ConverterParameter=210}" />
                                                 <TextBlock Text="{Binding PercentSizeText}" HorizontalAlignment="Right" Margin="0,0,3,0" FontSize="11" />
@@ -484,7 +490,7 @@
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
                                     Visibility="{Binding HasOwners, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
                             <TextBlock Text="Owner information was not collected for this scan." FontSize="14" HorizontalAlignment="Center" />
-                            <TextBlock Text="Tick 'Owners' under Scan options and rescan (F5)." Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                            <TextBlock Text="Tick 'Owners' under Scan options and rescan (F5)." Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" Margin="0,6,0,0" />
                         </StackPanel>
                     </Grid>
                 </TabItem>
@@ -492,7 +498,7 @@
                 <!-- Top files -->
                 <TabItem Header="Top Files">
                     <DockPanel>
-                        <Border DockPanel.Dock="Top" Background="{StaticResource Chrome}" Padding="8,4">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource Chrome}" Padding="8,4">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Show" VerticalAlignment="Center" Margin="0,0,6,0" />
                                 <ComboBox Width="70" ItemsSource="{Binding TopCounts}" SelectedItem="{Binding TopCount}" />
@@ -518,7 +524,7 @@
                 <!-- Duplicates -->
                 <TabItem Header="Duplicates">
                     <DockPanel>
-                        <Border DockPanel.Dock="Top" Background="{StaticResource Chrome}" Padding="8,6">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource Chrome}" Padding="8,6">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Minimum file size" VerticalAlignment="Center" Margin="0,0,6,0" />
@@ -527,15 +533,15 @@
                                     <Button Style="{StaticResource SmallButton}" Content="Find duplicates" Margin="14,0,0,0" Command="{Binding FindDuplicatesCommand}" />
                                     <Button Style="{StaticResource SmallButton}" Content="Cancel" Command="{Binding CancelDuplicatesCommand}" />
                                 </StackPanel>
-                                <TextBlock Text="{Binding DuplicateSummary}" Margin="0,5,0,0" Foreground="{StaticResource Muted}" />
+                                <TextBlock Text="{Binding DuplicateSummary}" Margin="0,5,0,0" Foreground="{DynamicResource Muted}" />
                             </StackPanel>
                         </Border>
                         <DataGrid ItemsSource="{Binding DuplicateRows}" ContextMenu="{StaticResource ItemMenu}" MouseDoubleClick="Grid_MouseDoubleClick" KeyDown="Grid_KeyDown" CanUserSortColumns="False">
                             <DataGrid.RowStyle>
-                                <Style TargetType="{x:Type DataGridRow}">
+                                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource {x:Type DataGridRow}}">
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding OddGroup}" Value="True">
-                                            <Setter Property="Background" Value="#F1F5FB" />
+                                            <Setter Property="Background" Value="{DynamicResource GroupAlt}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -556,7 +562,7 @@
                 <!-- Search -->
                 <TabItem Header="File Search">
                     <DockPanel>
-                        <Border DockPanel.Dock="Top" Background="{StaticResource Chrome}" Padding="8,6">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource Chrome}" Padding="8,6">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Name" VerticalAlignment="Center" Margin="0,0,6,0" />
@@ -569,7 +575,7 @@
                                     <CheckBox Content="Include folders" Margin="12,0,0,0" VerticalAlignment="Center" IsChecked="{Binding SearchIncludeFolders}" />
                                     <Button Style="{StaticResource SmallButton}" Content="Search" Margin="12,0,0,0" Command="{Binding SearchCommand}" />
                                 </StackPanel>
-                                <TextBlock Text="{Binding SearchSummary}" Margin="0,5,0,0" Foreground="{StaticResource Muted}" />
+                                <TextBlock Text="{Binding SearchSummary}" Margin="0,5,0,0" Foreground="{DynamicResource Muted}" />
                             </StackPanel>
                         </Border>
                         <DataGrid ItemsSource="{Binding SearchResults}" ContextMenu="{StaticResource ItemMenu}" MouseDoubleClick="Grid_MouseDoubleClick" KeyDown="Grid_KeyDown">
@@ -589,11 +595,11 @@
                 <!-- Changes -->
                 <TabItem Header="Changes">
                     <DockPanel>
-                        <Border DockPanel.Dock="Top" Background="{StaticResource Chrome}" Padding="8,6">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource Chrome}" Padding="8,6">
                             <StackPanel Orientation="Horizontal">
                                 <Button Style="{StaticResource SmallButton}" Content="Compare with saved scan…" Margin="0,0,12,0" Command="{Binding CompareCommand}" />
                                 <CheckBox Content="Include files" VerticalAlignment="Center" IsChecked="{Binding ChangesIncludeFiles}" />
-                                <TextBlock Text="{Binding ChangesSummary}" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Muted}" />
+                                <TextBlock Text="{Binding ChangesSummary}" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" />
                             </StackPanel>
                         </Border>
                         <Grid>
@@ -611,10 +617,10 @@
                                                 <TextBlock Text="{Binding DeltaText}" HorizontalAlignment="Right" Margin="4,0" FontWeight="SemiBold">
                                                     <TextBlock.Style>
                                                         <Style TargetType="{x:Type TextBlock}">
-                                                            <Setter Property="Foreground" Value="{StaticResource Shrink}" />
+                                                            <Setter Property="Foreground" Value="{DynamicResource Shrink}" />
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding Grew}" Value="True">
-                                                                    <Setter Property="Foreground" Value="{StaticResource Grow}" />
+                                                                    <Setter Property="Foreground" Value="{DynamicResource Grow}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -628,7 +634,7 @@
                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
                                         Visibility="{Binding HasComparison, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
                                 <TextBlock Text="See what grew since last time." FontSize="14" HorizontalAlignment="Center" />
-                                <TextBlock Text="Save a scan (Ctrl+S), rescan later, then use Compare to load the saved one." Foreground="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                <TextBlock Text="Save a scan (Ctrl+S), rescan later, then use Compare to load the saved one." Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" Margin="0,6,0,0" />
                             </StackPanel>
                         </Grid>
                     </DockPanel>
@@ -647,9 +653,9 @@
         </Grid>
 
         <!-- ============================================================ status bar -->
-        <Border Grid.Row="3" Background="{StaticResource Chrome}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="8,3">
+        <Border Grid.Row="3" Background="{DynamicResource Chrome}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="8,3">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Right" Text="{Binding MethodText}" Foreground="{StaticResource Muted}" Margin="10,0,0,0" />
+                <TextBlock DockPanel.Dock="Right" Text="{Binding MethodText}" Foreground="{DynamicResource Muted}" Margin="10,0,0,0" />
                 <ProgressBar DockPanel.Dock="Left" Width="160" Height="12" Margin="0,0,10,0" Maximum="100"
                              Value="{Binding ProgressValue, Mode=OneWay}" IsIndeterminate="{Binding ProgressIndeterminate, Mode=OneWay}"
                              Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}" />

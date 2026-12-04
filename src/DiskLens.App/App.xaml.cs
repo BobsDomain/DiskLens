@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Threading;
+using DiskLens.App.Services;
 using DiskLens.App.ViewModels;
 
 namespace DiskLens.App;
@@ -22,6 +23,8 @@ public partial class App : Application
             _selfTestLog = e.Args.Length >= 3 ? e.Args[2] : Path.Combine(Path.GetTempPath(), "disklens-ui-selftest.log");
             File.WriteAllText(_selfTestLog, "starting\n");
         }
+
+        ThemeManager.Apply(ThemeManager.LoadSaved());
 
         MainWindow window;
         try
@@ -72,6 +75,15 @@ public partial class App : Application
                 vm.ActiveTabIndex = i;
                 await Settle();
                 Log("tab " + (RightTab)i + " ok");
+            }
+            foreach (var theme in new[] { AppTheme.Dark, AppTheme.Light, AppTheme.System })
+            {
+                ThemeManager.Apply(theme);
+                vm.ActiveTabIndex = (int)RightTab.Chart;
+                await Settle();
+                vm.ActiveTabIndex = (int)RightTab.Details;
+                await Settle();
+                Log("theme " + theme + " ok (dark=" + ThemeManager.IsDark + ")");
             }
             vm.ExpandLevelCommand.Execute(3);
             foreach (var d in Enum.GetValues<DisplayMode>()) { vm.DisplayMode = d; await Settle(); }

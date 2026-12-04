@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -16,6 +16,8 @@
     <Description>Disk space analyzer – folder sizes, treemap, file types, age, owners, duplicates.</Description>
     <!-- lets the project build on non-Windows CI agents too -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Fluent ThemeMode (light/dark) is flagged experimental by the SDK -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>
 
   <!-- Single-file publish settings (used by build.cmd and the GitHub workflow) -->

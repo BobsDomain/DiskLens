@@ -1,6 +1,6 @@
 @echo off
 rem Builds DiskLens.exe and DiskLensCli.exe as self-contained single files into .\publish
-rem Needs the .NET 8 SDK: winget install Microsoft.DotNet.SDK.8
+rem Needs the .NET 10 SDK: winget install Microsoft.DotNet.SDK.10
 setlocal
 cd /d "%~dp0"
 

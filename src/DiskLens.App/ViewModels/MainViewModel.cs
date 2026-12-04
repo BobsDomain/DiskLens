@@ -57,6 +57,17 @@ public sealed class MainViewModel : ObservableObject
         RefreshDrives();
         if (Drives.Count > 0) ScanPath = Drives[0].Root;
         IsElevated = _ui.IsElevated;
+        _theme = _ui.SavedTheme;
+    }
+
+    // ================================================================== theme
+
+    public IReadOnlyList<AppTheme> Themes { get; } = Enum.GetValues<AppTheme>();
+    private AppTheme _theme;
+    public AppTheme Theme
+    {
+        get => _theme;
+        set { if (Set(ref _theme, value)) _ui.ApplyTheme(value); }
     }
 
     // ================================================================== commands

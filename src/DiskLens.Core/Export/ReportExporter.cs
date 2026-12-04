@@ -174,6 +174,7 @@ public static class ReportExporter
         sb.Append($"<title>{E(o.Title)} – {E(root.FullPath)}</title><style>");
         sb.Append(@"
 :root{--accent:#2b579a;--bg:#f4f6f9;--card:#fff;--text:#1f2933;--muted:#667085;--line:#e4e7ec}
+@media (prefers-color-scheme:dark){:root{--accent:#4c7fd9;--bg:#16181c;--card:#1f2227;--text:#e6e8eb;--muted:#9aa4b2;--line:#33383f}.bar{background:#33383f!important}header{background:#24477f!important}}
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
 header{background:var(--accent);color:#fff;padding:22px 32px}header h1{margin:0;font-size:22px;font-weight:600}header p{margin:4px 0 0;opacity:.85}
 main{padding:24px 32px;max-width:1400px;margin:auto}
@@ -181,12 +182,12 @@ main{padding:24px 32px;max-width:1400px;margin:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}.card .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.card .v{font-size:22px;font-weight:600;margin-top:4px}
 section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:22px}
 section h2{margin:0 0 12px;font-size:16px}
-table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;border-bottom:2px solid var(--line);padding:6px 8px;position:sticky;top:0;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;border-bottom:2px solid var(--line);padding:6px 8px;position:sticky;top:0;background:var(--card)}
 td{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:middle}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:10px;background:#e9edf5;border-radius:5px;min-width:80px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
 .pie{display:flex;gap:18px;align-items:center}.legend div{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:13px}.legend span{width:12px;height:12px;border-radius:2px;display:inline-block}
-.tm{position:relative;width:100%;height:420px;border-radius:6px;overflow:hidden}.tm div{position:absolute;border:1px solid #fff;color:#fff;font-size:11px;padding:2px 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tm{position:relative;width:100%;height:420px;border-radius:6px;overflow:hidden}.tm div{position:absolute;border:1px solid var(--card);color:#fff;font-size:11px;padding:2px 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .path{color:var(--muted);font-size:12px;word-break:break-all}footer{color:var(--muted);text-align:center;padding:10px 0 30px;font-size:12px}
 ");
         sb.Append("</style></head><body>");
@@ -288,7 +289,7 @@ td{border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:middle}td.
                 Math.Cos(a0), Math.Sin(a0), large, Math.Cos(a1), Math.Sin(a1), color));
             acc += frac;
         }
-        sb.Append("<circle r=\"0.55\" fill=\"#fff\"/></svg><div class=\"legend\">");
+        sb.Append("<circle r=\"0.55\" style=\"fill:var(--card)\"/></svg><div class=\"legend\">");
         for (int i = 0; i < stats.Count; i++)
             sb.Append($"<div><span style=\"background:{Palette[i % Palette.Length]}\"></span>{E(stats[i].Key)} – {E(SizeFormatter.Format(stats[i].Size))} ({stats[i].PercentSize.ToString("0.0", Inv)}%)</div>");
         sb.Append("</div></div></section>");
